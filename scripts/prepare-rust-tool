@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+source_dir=$(cd "$1" && pwd -P)
+project_dir=$(dirname "$source_dir")
+stage="$2/cargo-source"
+
+mkdir -p "$stage"
+# Keep source files live so Xcode's Cargo dependency file sees subsequent edits.
+find "$stage" -maxdepth 1 -type l -delete
+for source in "$source_dir"/* "$source_dir"/.[!.]*; do
+    [ -e "$source" ] || continue
+    entry=$(basename "$source")
+    case "$entry" in
+        .git|Cargo.toml|Cargo.lock|target|vendor) continue ;;
+    esac
+    ln -s "$source" "$stage/$entry"
+done
+
+cp "$source_dir/Cargo.toml" "$stage/Cargo.toml"
+
+if [ "$(basename "$project_dir")" = pngquant ]; then
+    make -C "$project_dir" libpng-sys LIBPNG_SYS_WORKDIR="$stage/vendor"
+    mkdir -p "$stage/vendor/libimagequant"
+    rsync -a --delete --exclude .git --exclude target "$source_dir/lib/" "$stage/vendor/libimagequant/"
+    patch -d "$stage/vendor/libimagequant" -p1 < "$project_dir/libimagequant-palette.patch"
+    rm "$stage/lib"
+    ln -s "$stage/vendor/libimagequant" "$stage/lib"
+    printf '\n[patch.crates-io]\nlibpng-sys = { path = "vendor/libpng-sys" }\n' >> "$stage/Cargo.toml"
+fi
+
+if [ -f "$project_dir/Cargo.lock" ]; then
+    cp "$project_dir/Cargo.lock" "$stage/Cargo.lock"
+elif [ -f "$source_dir/Cargo.lock" ]; then
+    cp "$source_dir/Cargo.lock" "$stage/Cargo.lock"
+fi

@@ -39,6 +39,30 @@
 		5A8166A70EA117BB00962CF2 /* WindowOut.cc in Sources */ = {isa = PBXBuildFile; fileRef = 5A8166930EA117BB00962CF2 /* WindowOut.cc */; };
 		5AE3081E214E948500F8D489 /* libstatic.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A05264013D8DABD00BA0213 /* libstatic.a */; };
 		DB716F751853E13D00AA7771 /* snstring.c in Sources */ = {isa = PBXBuildFile; fileRef = DB716F731853E13D00AA7771 /* snstring.c */; };
+		091629EBA8266ACD703ECDC4 /* portable.c in Sources */ = {isa = PBXBuildFile; fileRef = D18252E15746217159C00301 /* portable.c */; };
+		96F5137E2826C7A7903597BC /* cpu_features.c in Sources */ = {isa = PBXBuildFile; fileRef = 12B16BD876446C5E754BC0AD /* cpu_features.c */; };
+		98B403C053D836D4B8A2B05B /* cpu_features.c in Sources */ = {isa = PBXBuildFile; fileRef = A11EB4FF4EB8781594DACE61 /* cpu_features.c */; };
+		FF8089102F23CC28482F34EE /* adler32.c in Sources */ = {isa = PBXBuildFile; fileRef = C4FC1FCDBEA3F0CDA8FB7782 /* adler32.c */; };
+		9BDF73AD616FA2A3332AF766 /* crc32.c in Sources */ = {isa = PBXBuildFile; fileRef = 59FE296B33D2DE9DF3A86249 /* crc32.c */; };
+		C9EF34744BFFF771D5E56C98 /* deflate_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = C2014A4D6C6365A495719BE4 /* deflate_compress.c */; };
+		C380AF3657A6A051D4E146C3 /* deflate_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 3E975EBAA15F224EF31FF82D /* deflate_decompress.c */; };
+		7697A0BAFC170C9289804673 /* gzip_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = EF42FB04BFAFC2FD5B935311 /* gzip_compress.c */; };
+		9B76861A8E606DC7A1B8D0E6 /* gzip_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 370253A45B99D4D05EE14E8E /* gzip_decompress.c */; };
+		69BA68A14590518C32391CDC /* utils.c in Sources */ = {isa = PBXBuildFile; fileRef = 3CA0C3BA33781E13DCCAC4A5 /* utils.c */; };
+		77742F64E5E3CE1C2758B2EE /* zlib_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E3F49661FB5F82468A485B7 /* zlib_compress.c */; };
+		9683ADBE2133D53CE0438B3A /* zlib_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C889623F4588257D5A02CF4 /* zlib_decompress.c */; };
+		155669E3B134344C24BA3F1C /* blocksplitter.c in Sources */ = {isa = PBXBuildFile; fileRef = 14665CC5A17B74338F599F83 /* blocksplitter.c */; };
+		312DCB8B23E5885660D59489 /* cache.c in Sources */ = {isa = PBXBuildFile; fileRef = 93B068E003030AFC5D36725E /* cache.c */; };
+		1922AA70FBF82149E57F474C /* deflate.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A28B7FBB98A971CE31C9A5C /* deflate.c */; };
+		24C78A2ED140D5E9129E430E /* gzip_container.c in Sources */ = {isa = PBXBuildFile; fileRef = 3D3DF844D3D85B145D401FC8 /* gzip_container.c */; };
+		EB8AD55223F2B1C2E0A45EB1 /* hash.c in Sources */ = {isa = PBXBuildFile; fileRef = 6B277B012C80FBA149D7A151 /* hash.c */; };
+		0B9B4F837755041CFCD2FDE1 /* katajainen.c in Sources */ = {isa = PBXBuildFile; fileRef = CB3401E1E1BBE7B46F9B2928 /* katajainen.c */; };
+		8A94BD3A64DB541B69D831DF /* lz77.c in Sources */ = {isa = PBXBuildFile; fileRef = 144A92AA23BE0562A39C2EBE /* lz77.c */; };
+		F3E2E58007BDEE583B760CCF /* squeeze.c in Sources */ = {isa = PBXBuildFile; fileRef = 655577D4A17DE467D9A30D39 /* squeeze.c */; };
+		B95E965B06C58AE2B1C24AA2 /* tree.c in Sources */ = {isa = PBXBuildFile; fileRef = F87DC22F460241B55E968EDD /* tree.c */; };
+		07728C2C6DAD8746FDA57835 /* util.c in Sources */ = {isa = PBXBuildFile; fileRef = 91D1EC2B143E1B1ED7AFB7EA /* util.c */; };
+		FE1C7D3723BD541FD5DCAF30 /* zlib_container.c in Sources */ = {isa = PBXBuildFile; fileRef = 8D75D4FEE641CEE55E838B82 /* zlib_container.c */; };
+		F4CE01D32095C42FB34B4F06 /* zopfli_lib.c in Sources */ = {isa = PBXBuildFile; fileRef = 15A5EFE58FEE4F91B6E7ACD5 /* zopfli_lib.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -167,6 +191,30 @@
 		8DD76FB20486AB0100D96B5E /* advpng */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = advpng; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB716F731853E13D00AA7771 /* snstring.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = snstring.c; sourceTree = "<group>"; };
 		DB716F741853E13D00AA7771 /* snstring.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = snstring.h; sourceTree = "<group>"; };
+		D18252E15746217159C00301 /* portable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = portable.c; path = portable.c; sourceTree = SOURCE_ROOT; };
+		12B16BD876446C5E754BC0AD /* cpu_features.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpu_features.c; path = libdeflate/lib/arm/cpu_features.c; sourceTree = SOURCE_ROOT; };
+		A11EB4FF4EB8781594DACE61 /* cpu_features.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpu_features.c; path = libdeflate/lib/x86/cpu_features.c; sourceTree = SOURCE_ROOT; };
+		C4FC1FCDBEA3F0CDA8FB7782 /* adler32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = adler32.c; path = libdeflate/lib/adler32.c; sourceTree = SOURCE_ROOT; };
+		59FE296B33D2DE9DF3A86249 /* crc32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = crc32.c; path = libdeflate/lib/crc32.c; sourceTree = SOURCE_ROOT; };
+		C2014A4D6C6365A495719BE4 /* deflate_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = deflate_compress.c; path = libdeflate/lib/deflate_compress.c; sourceTree = SOURCE_ROOT; };
+		3E975EBAA15F224EF31FF82D /* deflate_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = deflate_decompress.c; path = libdeflate/lib/deflate_decompress.c; sourceTree = SOURCE_ROOT; };
+		EF42FB04BFAFC2FD5B935311 /* gzip_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gzip_compress.c; path = libdeflate/lib/gzip_compress.c; sourceTree = SOURCE_ROOT; };
+		370253A45B99D4D05EE14E8E /* gzip_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gzip_decompress.c; path = libdeflate/lib/gzip_decompress.c; sourceTree = SOURCE_ROOT; };
+		3CA0C3BA33781E13DCCAC4A5 /* utils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = utils.c; path = libdeflate/lib/utils.c; sourceTree = SOURCE_ROOT; };
+		7E3F49661FB5F82468A485B7 /* zlib_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zlib_compress.c; path = libdeflate/lib/zlib_compress.c; sourceTree = SOURCE_ROOT; };
+		1C889623F4588257D5A02CF4 /* zlib_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zlib_decompress.c; path = libdeflate/lib/zlib_decompress.c; sourceTree = SOURCE_ROOT; };
+		14665CC5A17B74338F599F83 /* blocksplitter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = blocksplitter.c; path = zopfli/blocksplitter.c; sourceTree = SOURCE_ROOT; };
+		93B068E003030AFC5D36725E /* cache.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cache.c; path = zopfli/cache.c; sourceTree = SOURCE_ROOT; };
+		5A28B7FBB98A971CE31C9A5C /* deflate.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = deflate.c; path = zopfli/deflate.c; sourceTree = SOURCE_ROOT; };
+		3D3DF844D3D85B145D401FC8 /* gzip_container.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gzip_container.c; path = zopfli/gzip_container.c; sourceTree = SOURCE_ROOT; };
+		6B277B012C80FBA149D7A151 /* hash.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hash.c; path = zopfli/hash.c; sourceTree = SOURCE_ROOT; };
+		CB3401E1E1BBE7B46F9B2928 /* katajainen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = katajainen.c; path = zopfli/katajainen.c; sourceTree = SOURCE_ROOT; };
+		144A92AA23BE0562A39C2EBE /* lz77.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = lz77.c; path = zopfli/lz77.c; sourceTree = SOURCE_ROOT; };
+		655577D4A17DE467D9A30D39 /* squeeze.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = squeeze.c; path = zopfli/squeeze.c; sourceTree = SOURCE_ROOT; };
+		F87DC22F460241B55E968EDD /* tree.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tree.c; path = zopfli/tree.c; sourceTree = SOURCE_ROOT; };
+		91D1EC2B143E1B1ED7AFB7EA /* util.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = util.c; path = zopfli/util.c; sourceTree = SOURCE_ROOT; };
+		8D75D4FEE641CEE55E838B82 /* zlib_container.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zlib_container.c; path = zopfli/zlib_container.c; sourceTree = SOURCE_ROOT; };
+		15A5EFE58FEE4F91B6E7ACD5 /* zopfli_lib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zopfli_lib.c; path = zopfli/zopfli_lib.c; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -184,6 +232,30 @@
 		08FB7794FE84155DC02AAC07 /* advpng */ = {
 			isa = PBXGroup;
 			children = (
+				D18252E15746217159C00301 /* portable.c */,
+				12B16BD876446C5E754BC0AD /* cpu_features.c */,
+				A11EB4FF4EB8781594DACE61 /* cpu_features.c */,
+				C4FC1FCDBEA3F0CDA8FB7782 /* adler32.c */,
+				59FE296B33D2DE9DF3A86249 /* crc32.c */,
+				C2014A4D6C6365A495719BE4 /* deflate_compress.c */,
+				3E975EBAA15F224EF31FF82D /* deflate_decompress.c */,
+				EF42FB04BFAFC2FD5B935311 /* gzip_compress.c */,
+				370253A45B99D4D05EE14E8E /* gzip_decompress.c */,
+				3CA0C3BA33781E13DCCAC4A5 /* utils.c */,
+				7E3F49661FB5F82468A485B7 /* zlib_compress.c */,
+				1C889623F4588257D5A02CF4 /* zlib_decompress.c */,
+				14665CC5A17B74338F599F83 /* blocksplitter.c */,
+				93B068E003030AFC5D36725E /* cache.c */,
+				5A28B7FBB98A971CE31C9A5C /* deflate.c */,
+				3D3DF844D3D85B145D401FC8 /* gzip_container.c */,
+				6B277B012C80FBA149D7A151 /* hash.c */,
+				CB3401E1E1BBE7B46F9B2928 /* katajainen.c */,
+				144A92AA23BE0562A39C2EBE /* lz77.c */,
+				655577D4A17DE467D9A30D39 /* squeeze.c */,
+				F87DC22F460241B55E968EDD /* tree.c */,
+				91D1EC2B143E1B1ED7AFB7EA /* util.c */,
+				8D75D4FEE641CEE55E838B82 /* zlib_container.c */,
+				15A5EFE58FEE4F91B6E7ACD5 /* zopfli_lib.c */,
 				5A19439E0FF982D4007C3324 /* libpng.xcodeproj */,
 				08FB7795FE84155DC02AAC07 /* advancecomp */,
 				5A27BA02139B08A00095FC2F /* release.xcconfig */,
@@ -420,6 +492,30 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				091629EBA8266ACD703ECDC4 /* portable.c in Sources */,
+				96F5137E2826C7A7903597BC /* cpu_features.c in Sources */,
+				98B403C053D836D4B8A2B05B /* cpu_features.c in Sources */,
+				FF8089102F23CC28482F34EE /* adler32.c in Sources */,
+				9BDF73AD616FA2A3332AF766 /* crc32.c in Sources */,
+				C9EF34744BFFF771D5E56C98 /* deflate_compress.c in Sources */,
+				C380AF3657A6A051D4E146C3 /* deflate_decompress.c in Sources */,
+				7697A0BAFC170C9289804673 /* gzip_compress.c in Sources */,
+				9B76861A8E606DC7A1B8D0E6 /* gzip_decompress.c in Sources */,
+				69BA68A14590518C32391CDC /* utils.c in Sources */,
+				77742F64E5E3CE1C2758B2EE /* zlib_compress.c in Sources */,
+				9683ADBE2133D53CE0438B3A /* zlib_decompress.c in Sources */,
+				155669E3B134344C24BA3F1C /* blocksplitter.c in Sources */,
+				312DCB8B23E5885660D59489 /* cache.c in Sources */,
+				1922AA70FBF82149E57F474C /* deflate.c in Sources */,
+				24C78A2ED140D5E9129E430E /* gzip_container.c in Sources */,
+				EB8AD55223F2B1C2E0A45EB1 /* hash.c in Sources */,
+				0B9B4F837755041CFCD2FDE1 /* katajainen.c in Sources */,
+				8A94BD3A64DB541B69D831DF /* lz77.c in Sources */,
+				F3E2E58007BDEE583B760CCF /* squeeze.c in Sources */,
+				B95E965B06C58AE2B1C24AA2 /* tree.c in Sources */,
+				07728C2C6DAD8746FDA57835 /* util.c in Sources */,
+				FE1C7D3723BD541FD5DCAF30 /* zlib_container.c in Sources */,
+				F4CE01D32095C42FB34B4F06 /* zopfli_lib.c in Sources */,
 				5A8166950EA117BB00962CF2 /* 7zdeflate.cc in Sources */,
 				5A8166960EA117BB00962CF2 /* 7zlzma.cc in Sources */,
 				5A8166970EA117BB00962CF2 /* AriBitCoder.cc in Sources */,
@@ -511,6 +607,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					HAVE_CONFIG_H,
 					USE_ERROR_SILENT,
+					USE_COMPRESS,
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_THREADSAFE_STATICS = NO;
@@ -524,6 +621,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/",
+					"$(SRCROOT)/../zlib/",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR = NO;
@@ -538,10 +636,12 @@
 					HAVE_CONFIG_H,
 					NDEBUG,
 					USE_ERROR_SILENT,
+					USE_COMPRESS,
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/",
+					"$(SRCROOT)/../zlib/",
 				);
 			};
 			name = Release;

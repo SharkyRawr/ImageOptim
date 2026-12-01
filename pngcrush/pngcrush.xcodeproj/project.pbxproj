@@ -250,7 +250,10 @@
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				LLVM_LTO = NO;
 				ONLY_ACTIVE_ARCH = YES;
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/../libpng/";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../libpng",
+					"$(SRCROOT)/../zlib",
+				);
 			};
 			name = Debug;
 		};
@@ -267,7 +270,10 @@
 				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				LLVM_LTO = NO;
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/../libpng/";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../libpng",
+					"$(SRCROOT)/../zlib",
+				);
 			};
 			name = Release;
 		};

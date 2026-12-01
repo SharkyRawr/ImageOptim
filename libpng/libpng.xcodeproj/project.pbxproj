@@ -59,6 +59,12 @@
 		5AC2B4EA13394F2200376783 /* pngpread.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1944020FF98722007C3324 /* pngpread.c */; };
 		5AC2B4EB13394F2200376783 /* pngtrans.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1944030FF98722007C3324 /* pngtrans.c */; };
 		5AC2B4EC13394F2200376783 /* pngwtran.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1944040FF98722007C3324 /* pngwtran.c */; };
+		44D72C4BF7C81A2BB76F57BA /* arm_init.c in Sources */ = {isa = PBXBuildFile; fileRef = 218BA246BC0B55CD66A72EBC /* arm_init.c */; };
+		981FE38A40BD45A5B257DF90 /* arm_init.c in Sources */ = {isa = PBXBuildFile; fileRef = 218BA246BC0B55CD66A72EBC /* arm_init.c */; };
+		6C99D159B6DAF4AE3A6799C7 /* filter_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = 9143B4FC9376EA48B51BF9CE /* filter_neon_intrinsics.c */; };
+		B8EAB9E48C7DE0194DF47F15 /* filter_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = 9143B4FC9376EA48B51BF9CE /* filter_neon_intrinsics.c */; };
+		8F048F5E90C4A7C951BE161C /* palette_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = A55827EC8C37E6CCA3864A0D /* palette_neon_intrinsics.c */; };
+		00B4C6F3990464FEB93C75F4 /* palette_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = A55827EC8C37E6CCA3864A0D /* palette_neon_intrinsics.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -139,6 +145,9 @@
 		5A48B7491423F01B00AE15FB /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		5AC2B4D613394EDA00376783 /* libstatic.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libstatic.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2AAC0630554660B00DB518D /* liblibpng.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = liblibpng.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		218BA246BC0B55CD66A72EBC /* arm_init.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = arm_init.c; path = arm/arm_init.c; sourceTree = SOURCE_ROOT; };
+		9143B4FC9376EA48B51BF9CE /* filter_neon_intrinsics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = filter_neon_intrinsics.c; path = arm/filter_neon_intrinsics.c; sourceTree = SOURCE_ROOT; };
+		A55827EC8C37E6CCA3864A0D /* palette_neon_intrinsics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = palette_neon_intrinsics.c; path = arm/palette_neon_intrinsics.c; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -157,6 +166,9 @@
 		08FB7795FE84155DC02AAC07 /* libpng */ = {
 			isa = PBXGroup;
 			children = (
+				218BA246BC0B55CD66A72EBC /* arm_init.c */,
+				9143B4FC9376EA48B51BF9CE /* filter_neon_intrinsics.c */,
+				A55827EC8C37E6CCA3864A0D /* palette_neon_intrinsics.c */,
 				5A19418A0FF96FAD007C3324 /* zlib */,
 				5A19420D0FF97333007C3324 /* config.h */,
 				5A1944000FF98722007C3324 /* png.c */,
@@ -334,6 +346,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				44D72C4BF7C81A2BB76F57BA /* arm_init.c in Sources */,
+				6C99D159B6DAF4AE3A6799C7 /* filter_neon_intrinsics.c in Sources */,
+				8F048F5E90C4A7C951BE161C /* palette_neon_intrinsics.c in Sources */,
 				5ABF9073139400BE0054E027 /* adler32.c in Sources */,
 				5ABF9074139400BE0054E027 /* compress.c in Sources */,
 				5ABF9075139400BE0054E027 /* crc32.c in Sources */,
@@ -367,6 +382,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				981FE38A40BD45A5B257DF90 /* arm_init.c in Sources */,
+				B8EAB9E48C7DE0194DF47F15 /* filter_neon_intrinsics.c in Sources */,
+				00B4C6F3990464FEB93C75F4 /* palette_neon_intrinsics.c in Sources */,
 				5A1941A40FF96FAD007C3324 /* adler32.c in Sources */,
 				5A1941A50FF96FAD007C3324 /* compress.c in Sources */,
 				5A1941A60FF96FAD007C3324 /* crc32.c in Sources */,
@@ -447,12 +465,11 @@
 			baseConfigurationReference = 5A27B9F2139B087F0095FC2F /* debug.xcconfig */;
 			buildSettings = {
 				ENABLE_TESTABILITY = YES;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					HAVE_CONFIG_H,
-					PNG_CONFIGURE_LIBPNG,
-				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)",
+					"$(SRCROOT)/../zlib",
+				);
 				LD_DYLIB_INSTALL_NAME = "@loader_path/liblibpng.dylib";
 				ONLY_ACTIVE_ARCH = YES;
 				SKIP_INSTALL = YES;
@@ -464,12 +481,13 @@
 			baseConfigurationReference = 5A27B9F1139B087F0095FC2F /* release.xcconfig */;
 			buildSettings = {
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					PNG_CONFIGURE_LIBPNG,
-					HAVE_CONFIG_H,
 					NDEBUG,
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)",
+					"$(SRCROOT)/../zlib",
+				);
 				LD_DYLIB_INSTALL_NAME = "@loader_path/liblibpng.dylib";
 				SKIP_INSTALL = YES;
 			};

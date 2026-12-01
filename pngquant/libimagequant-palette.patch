@@ -1,0 +1,5 @@
+--- a/src/mediancut.rs
++++ b/src/mediancut.rs
+@@ -266 +266 @@
+-        for (mbox, pal_index) in self.boxes.iter_mut().zip(0..) {
++        for (mbox, pal_index) in self.boxes.iter_mut().zip(0..=u8::MAX) {

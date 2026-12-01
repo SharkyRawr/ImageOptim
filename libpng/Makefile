@@ -1,20 +1,27 @@
-VERSION=0.6.5
-OPTIPNG_FILENAME=optipng-$(VERSION).tar.gz
+VERSION=1.6.59
+ARCHIVE=build/libpng-$(VERSION).tar.gz
+URL=https://codeload.github.com/pnggroup/libpng/tar.gz/refs/tags/v$(VERSION)
+SHA256=2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5
 
 build: all
 
 all: png.h
 
-png.h: /tmp/$(OPTIPNG_FILENAME)
-	tar xzf /tmp/$(OPTIPNG_FILENAME) --strip-components=3 --exclude=Makefile optipng-$(VERSION)/lib/libpng
-	sed -i.bak 's/defined(TARGET_OS_MAC)/0/' pngconf.h && rm pngconf.h.bak
+png.h: Makefile ../scripts/download-archive
+	$(MAKE) archive
+	tar xf $(ARCHIVE) -C build
+	cp build/libpng-$(VERSION)/png*.[ch] build/libpng-$(VERSION)/LICENSE .
+	cp build/libpng-$(VERSION)/scripts/pnglibconf.h.prebuilt pnglibconf.h
+	mkdir -p arm
+	cp build/libpng-$(VERSION)/arm/*.c arm/
+	touch $@
 
-/tmp/$(OPTIPNG_FILENAME):
-	curl -L http://downloads.sourceforge.net/project/optipng/OptiPNG/optipng-$(VERSION)/$(OPTIPNG_FILENAME) -o /tmp/$(OPTIPNG_FILENAME)
+archive:
+	sh ../scripts/download-archive $(URL) $(SHA256) "$(ARCHIVE)"
 
 clean:
-	test \! -e png.h || rm *.c png.h
+	rm -f png.h
 
 install:
 
-.PHONY: build all install clean
+.PHONY: build all archive install clean

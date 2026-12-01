@@ -62,12 +62,41 @@
     XCTAssertLessThan(1, 2);
     XCTAssertLessThan([size integerValue], [origSize integerValue]);
     XCTAssertLessThanOrEqual(1, 2);
-    XCTAssertLessThanOrEqual([size integerValue], 5552);
+    // Require at least two-thirds savings across optimizer versions.
+    XCTAssertLessThanOrEqual([size integerValue], [origSize integerValue] / 3);
 
     XCTAssertTrue([f canRevert]);
 
     XCTAssertEqual([[f byteSizeOptimized] integerValue], [size integerValue]);
     XCTAssertEqual([[f byteSizeOriginal] integerValue], [origSize integerValue]);
+}
+
+- (void)testPngquantWithFullPalette {
+    NSBundle *backend = [NSBundle bundleForClass:[Job class]];
+    NSURL *pngquant = [backend URLForAuxiliaryExecutable:@"pngquant"] ?:
+        [backend URLForResource:@"pngquant" withExtension:@""];
+    NSURL *fixture = [[NSBundle bundleForClass:[self class]] URLForResource:@"unoptimized" withExtension:@"png"];
+    NSFileHandle *input = fixture ? [NSFileHandle fileHandleForReadingFromURL:fixture error:nil] : nil;
+    XCTAssertNotNil(pngquant);
+    XCTAssertNotNil(input);
+    if (!pngquant || !input) return;
+
+    NSPipe *output = [NSPipe pipe];
+    NSTask *task = [[NSTask alloc] init];
+    task.executableURL = pngquant;
+    task.arguments = @[@"256", @"--skip-if-larger", @"-s3", @"--quality", @"80-100", @"-"];
+    task.standardInput = input;
+    task.standardOutput = output;
+    NSError *error = nil;
+    if (![task launchAndReturnError:&error]) {
+        XCTFail(@"pngquant did not launch: %@", error);
+        return;
+    }
+
+    NSData *image = [output.fileHandleForReading readDataToEndOfFile];
+    [task waitUntilExit];
+    XCTAssertEqual(task.terminationStatus, 0);
+    XCTAssertNotNil([NSBitmapImageRep imageRepWithData:image]);
 }
 
 - (void)testCompressWebP {

@@ -1,12 +1,12 @@
 [submodule "Sparkle"]
 	path = Sparkle
-	url = https://github.com/SharkyRawr/Sparkle.git
+	url = https://github.com/sparkle-project/Sparkle.git
 [submodule "gifsicle/gifsicle"]
 	path = gifsicle/src
 	url = https://github.com/kohler/gifsicle.git
 [submodule "pngquant/src"]
 	path = pngquant/src
-	url = https://github.com/SharkyRawr/pngquant.git
+	url = https://github.com/kornelski/pngquant.git
 [submodule "mozjpeg/src"]
 	path = mozjpeg/src
 	url = https://github.com/mozilla/mozjpeg.git
@@ -34,3 +34,9 @@
 [submodule "jxl/brotli"]
 	path = jxl/brotli
 	url = https://github.com/google/brotli.git
+[submodule "jxl/highway"]
+	path = jxl/highway
+	url = https://github.com/google/highway.git
+[submodule "jxl/skcms"]
+	path = jxl/skcms
+	url = https://skia.googlesource.com/skcms

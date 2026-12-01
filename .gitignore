@@ -29,6 +29,7 @@ advpng/HISTORY
 advpng/INSTALL
 advpng/install-sh
 advpng/lib
+advpng/libdeflate
 advpng/Makefile.am
 advpng/missing
 advpng/mngex.h
@@ -40,6 +41,7 @@ advpng/scroll.h
 advpng/siglock.h
 advpng/test
 advpng/zip.h
+advpng/zopfli
 gifsicle/*.1
 gifsicle/*.gif
 gifsicle/*.in
@@ -93,6 +95,7 @@ libpng/*.png
 libpng/*.sub
 libpng/*.txt
 libpng/ANNOUNCE
+libpng/arm/
 libpng/autogen.sh
 libpng/build
 libpng/CHANGES
@@ -113,7 +116,11 @@ libpng/mkinstalldirs
 libpng/png.5
 libpng/png.h
 libpng/pngconf.h
+libpng/pngdebug.h
+libpng/pnginfo.h
+libpng/pnglibconf.h
 libpng/pngpriv.h
+libpng/pngstruct.h
 libpng/pngusr.h
 libpng/projects
 libpng/README
@@ -139,6 +146,7 @@ zlib/*.in
 zlib/*.txt
 zlib/amiga
 zlib/as400
+zlib/build
 zlib/ChangeLog
 zlib/configure
 zlib/contrib

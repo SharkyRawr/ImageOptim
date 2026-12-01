@@ -1,8 +1,6 @@
-diff --git a/pngcrush.c b/pngcrush.c
-index d0c387e..4f8e107 100644
 --- a/pngcrush.c
 +++ b/pngcrush.c
-@@ -1513,7 +1513,7 @@ static int copy_idat = 0; /* = 1 to simply copy the IDAT chunk data */
+@@ -1513,7 +1513,7 @@
  #endif
  
  #ifndef LIBPNG_UNIFIED
@@ -11,31 +9,12 @@ index d0c387e..4f8e107 100644
  #define PNGCRUSH_TIMER_UINT_API extern unsigned int PNGAPI
  #define PNGCRUSH_TIMER_VOID_API extern void PNGAPI
  #else
-@@ -2295,7 +2295,6 @@ static int overwrite = 0; /* 1: overwrite the input file instead of
-                                 creating a new output file */
- static int nofilecheck = 0;
- static int no_limits = 0;
--static int new_mng = 0;
- static png_bytep row_buf;
- #ifdef PNGCRUSH_MULTIPLE_ROWS
- static png_bytepp row_pointers;
-@@ -2845,7 +2844,6 @@ void pngcrush_pause(void)
-         char keystroke;
-         fprintf(STDERR, "Press [ENTER] key to continue.\n");
-         keystroke = (char) getc(stdin);
--        keystroke = keystroke;  /* stifle compiler warning */
-     }
- }
+@@ -3283,10 +3283,12 @@
+         make_8_bit = 3;
  
-@@ -3234,7 +3232,6 @@ void pngcrush_write_png(png_structp write_pointer, png_bytep data,
- static void pngcrush_flush(png_structp png_ptr)
- {
-    /* Do nothing. */
--   PNGCRUSH_UNUSED(png_ptr)
- }
+       i = (int) row_info->rowbytes-1;
++        make_gray = 2;
  
- 
-@@ -3287,6 +3284,7 @@ void pngcrush_examine_pixels_fn(png_structp png_ptr, png_row_infop
        if ((row_info->color_type == 2 || row_info->color_type == 6) &&
            make_gray == 1) /* RGB */
        {
@@ -43,33 +22,18 @@ index d0c387e..4f8e107 100644
          if (row_info->bit_depth == 8)
            {
              int incr=3;
-@@ -3372,6 +3370,7 @@ void pngcrush_examine_pixels_fn(png_structp png_ptr, png_row_infop
-                make_opaque == 1))
-       {
-         i = (int) row_info->rowbytes-1;
-+        make_gray = 2;
- 
-         if (row_info->bit_depth == 8)
-           {
-@@ -8343,7 +8342,7 @@ png_uint_32 pngcrush_measure_idat(png_structp png_ptr)
-               printf("   Reading %c%c%c%c chunk.\n",
-                   chunk_name[0],chunk_name[1],chunk_name[2],chunk_name[3]);
- 
--        if (new_mng)
-+        if (0)
-         {
-           const png_byte png_DHDR[5] = {  68, 72, 68, 82, '\0' };
-           const png_byte png_DEFI[5] = {  68, 69, 70, 73, '\0' };
-@@ -8653,7 +8652,7 @@ png_uint_32 pngcrush_measure_idat(png_structp png_ptr)
-                 { 77, 69, 78, 68, '\0' };
-             if (!png_memcmp(chunk_name, png_MEND, 4))
-             {
--                if (new_mng)
-+                if (0)
-                 {
-                     png_free(mng_ptr,bb);
-                     return (0);
-@@ -8736,6 +8735,7 @@ void print_version_info(void)
+@@ -5520,8 +5522,10 @@
+                      * they were already checked in the pngcrush_measure_idat
+                      * function
+                      */
++#ifdef PNG_IGNORE_ADLER32
+                     png_set_option(read_ptr, PNG_IGNORE_ADLER32,
+                         PNG_OPTION_ON);
++#endif
+                     png_set_crc_action(read_ptr, PNG_CRC_QUIET_USE,
+                                        PNG_CRC_QUIET_USE);
+                 }
+@@ -8736,6 +8740,7 @@
         * immediately after this sentence: */
        " |    Copyright (C) 1998-2002, 2006-2017 Glenn Randers-Pehrson\n"
        " |    Portions Copyright (C) 2005 Greg Roelofs\n"

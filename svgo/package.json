@@ -2,9 +2,9 @@
   "name": "imageoptim-svgo-integration",
   "version": "1.0.0",
   "description": "Internal glue",
-  "main": "index.js",
+  "main": "build/svgo.js",
   "scripts": {
-    "test": "mocha"
+    "test": "make && node --test"
   },
   "repository": {
     "type": "git",
@@ -17,11 +17,10 @@
   },
   "homepage": "https://github.com/pornel/ImageOptim#readme",
   "dependencies": {
-    "svgo": "^1.0.0"
+    "svgo": "^4.1.0"
   },
   "devDependencies": {
-    "json-loader": "^0.5.7",
-    "webpack": "^5",
-    "webpack-cli": "^5"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
   }
 }

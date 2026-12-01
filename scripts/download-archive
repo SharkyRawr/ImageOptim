@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+url=$1
+sha256=$2
+archive=$3
+
+if [ -f "$archive" ] && printf '%s  %s\n' "$sha256" "$archive" | shasum -a 256 -c --status; then
+    exit 0
+fi
+
+mkdir -p "$(dirname "$archive")"
+partial=$(mktemp "$archive.XXXXXX")
+trap 'rm -f "$partial"' EXIT
+curl --proto '=https' --proto-redir '=https' --fail --location --silent --show-error --retry 2 -o "$partial" "$url"
+printf '%s  %s\n' "$sha256" "$partial" | shasum -a 256 -c
+mv -f "$partial" "$archive"

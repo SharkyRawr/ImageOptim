@@ -1,25 +1,22 @@
-VERSION=1.8.10
-ARCHIVE=/tmp/pngcrush-$(VERSION).tar.gz
+VERSION=1.8.13
+ARCHIVE=build/pngcrush-$(VERSION).tar.xz
+URL=https://deb.debian.org/debian/pool/main/p/pngcrush/pngcrush_$(VERSION).orig.tar.xz
+SHA256=3b4eac8c5c69fe0894ad63534acedf6375b420f7038f7fc003346dd352618350
 
 build: all
 
 all: pngcrush.c
 
-$(ARCHIVE):
-	curl -L -o $(ARCHIVE) http://downloads.sourceforge.net/project/pmt/pngcrush/old-versions/1.8/$(VERSION)/pngcrush-$(VERSION).tar.gz
-
-tmp/pngcrush.c: pngcrush.patch $(ARCHIVE)
-	test -d tmp || mkdir -p tmp
-	tar xzf $(ARCHIVE) -C tmp --strip-components=1 --exclude=Makefile
-
-pngcrush.c: tmp/pngcrush.c
-	( cd tmp; patch --forward -p1 < ../pngcrush.patch )
-	-rm tmp/png.h tmp/pngconf.h 2>/dev/null
-	cp tmp/*.[ch] ./
-	touch pngcrush.c
+pngcrush.c: Makefile pngcrush.patch ../scripts/download-archive
+	sh ../scripts/download-archive $(URL) $(SHA256) $(ARCHIVE)
+	tar xf $(ARCHIVE) -C build
+	patch -d build/pngcrush-$(VERSION)-nolib -p1 < pngcrush.patch
+	cp build/pngcrush-$(VERSION)-nolib/cexcept.h build/pngcrush-$(VERSION)-nolib/LICENSE .
+	cp build/pngcrush-$(VERSION)-nolib/pngcrush.c $@
+	touch $@
 
 clean:
-	-rm -rf tmp *.c *.h $(ARCHIVE) patched
+	rm -f pngcrush.c
 
 install:
 
